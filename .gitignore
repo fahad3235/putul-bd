@@ -1,0 +1,12 @@
+# putul-bd - no secrets, no build artifacts, no local databases
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+build/
+*.db
+*.sqlite
+.env
+.env.*

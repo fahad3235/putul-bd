@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Putul BD &#8212; Bangladesh's Puppet Theatre</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div>
+        <p class="eyebrow">Bangladesh &#183; Putul Nach &#183; Puppet Theatre</p>
+        <h1>Putul BD</h1>
+        <p class="tagline" data-i18n="tagline">Bangladesh&#8217;s puppet theatre &#8212; a thousand-year-old art of string, rod and shadow.</p>
+      </div>
+      <button id="langBtn" class="lang-btn" type="button">&#2476;&#2494;&#2434;&#2482;&#2494;</button>
+    </div>
+    <svg class="puppet-svg" width="220" height="150" viewBox="0 0 220 150" aria-label="String puppet (marionette)" role="img">
+      <g stroke="#e8c87a" stroke-width="1.5">
+        <line x1="40" y1="18" x2="180" y2="18"/>
+        <line x1="110" y1="18" x2="110" y2="42"/>
+        <line x1="62" y1="18" x2="78" y2="78"/>
+        <line x1="158" y1="18" x2="142" y2="78"/>
+        <line x1="110" y1="42" x2="104" y2="96"/>
+        <line x1="110" y1="42" x2="116" y2="96"/>
+      </g>
+      <g fill="#e8c87a">
+        <rect x="34" y="14" width="152" height="7" rx="3"/>
+      </g>
+      <g fill="#f6e3c2" stroke="#c9a227" stroke-width="1.5">
+        <circle cx="110" cy="54" r="14"/>
+        <path d="M96 70 Q110 62 124 70 L128 104 Q110 112 92 104 Z"/>
+      </g>
+      <g stroke="#f6e3c2" stroke-width="6" stroke-linecap="round">
+        <line x1="96" y1="78" x2="78" y2="80"/>
+        <line x1="124" y1="78" x2="142" y2="80"/>
+        <line x1="102" y1="106" x2="104" y2="128"/>
+        <line x1="118" y1="106" x2="116" y2="128"/>
+      </g>
+      <g fill="#c9a227">
+        <circle cx="104" cy="52" r="2"/><circle cx="116" cy="52" r="2"/>
+      </g>
+      <path d="M104 60 Q110 64 116 60" fill="none" stroke="#c9a227" stroke-width="1.5"/>
+      <path d="M30 146 Q110 134 190 146" fill="none" stroke="#e8c87a" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button class="tab active" data-tab="guide" type="button" data-i18n="tabGuide">Guide</button>
+  <button class="tab" data-tab="types" type="button" data-i18n="tabTypes">Puppet Types</button>
+  <button class="tab" data-tab="troupes" type="button" data-i18n="tabTroupes">Troupes</button>
+  <button class="tab" data-tab="masters" type="button" data-i18n="tabMasters">Masters</button>
+  <button class="tab" data-tab="stories" type="button" data-i18n="tabStories">Stories</button>
+  <button class="tab" data-tab="diy" type="button" data-i18n="tabDIY">Make Your Own</button>
+  <button class="tab" data-tab="quiz" type="button" data-i18n="tabQuiz">Quiz</button>
+  <button class="tab" data-tab="mine" type="button" data-i18n="tabMine">My Putul</button>
+</nav>
+
+<main>
+  <!-- GUIDE -->
+  <section id="tab-guide" class="panel active">
+    <div class="card">
+      <h2 data-i18n="whyTitle">What is putul nach?</h2>
+      <p data-i18n="whyText"></p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="factsTitle">Verified facts</h2>
+      <div class="grid" id="fact-grid"></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="timelineTitle">Timeline</h2>
+      <div id="timeline"></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="glossTitle">Glossary</h2>
+      <div class="grid" id="glossary"></div>
+    </div>
+  </section>
+
+  <!-- TYPES -->
+  <section id="tab-types" class="panel">
+    <div class="card note-card">
+      <h2 data-i18n="typesNoteTitle">A note on the count: three or four?</h2>
+      <p data-i18n="typesNote"></p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="typesTitle">Four kinds of puppets</h2>
+      <table>
+        <thead><tr><th data-i18n="thType">Type</th><th data-i18n="thHow">How it moves</th><th data-i18n="thMaterials">Materials</th><th data-i18n="thSize">Size</th></tr></thead>
+        <tbody id="type-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TROUPES -->
+  <section id="tab-troupes" class="panel">
+    <div class="card">
+      <h2 data-i18n="troupesTitle">Troupes</h2>
+      <p data-i18n="troupesNote"></p>
+      <div class="toolbar">
+        <input type="search" id="tr-search" data-i18n-ph="searchPh" placeholder="Search English or Bangla" aria-label="Search troupes">
+        <button class="chip active" data-district="all" type="button" data-i18n="allDistricts">All districts</button>
+        <button class="chip" data-district="Brahmanbaria" type="button">Brahmanbaria</button>
+        <button class="chip" data-district="Dinajpur" type="button">Dinajpur</button>
+        <button class="chip" data-district="Dhaka" type="button">Dhaka</button>
+        <button class="chip" data-district="Satkhira" type="button">Satkhira</button>
+        <button class="chip" data-district="Bikrampur" type="button">Bikrampur</button>
+        <label><input type="checkbox" id="fav-only"> <span data-i18n="favOnly">Favourites only</span></label>
+      </div>
+      <div class="card note-card" id="tr-detail" hidden></div>
+      <div class="grid" id="tr-grid"></div>
+      <p class="muted" id="tr-nomatch" hidden data-i18n="noMatch">No troupe matches that search.</p>
+    </div>
+  </section>
+
+  <!-- MASTERS -->
+  <section id="tab-masters" class="panel">
+    <div class="card">
+      <h2 data-i18n="mastersTitle">Masters of the art</h2>
+      <p data-i18n="mastersNote"></p>
+      <div class="grid" id="master-grid"></div>
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section id="tab-stories" class="panel">
+    <div class="card">
+      <h2 data-i18n="storiesTitle">Classic stories</h2>
+      <p data-i18n="storiesNote"></p>
+      <div class="toolbar">
+        <button class="chip active" data-theme="all" type="button" data-i18n="allThemes">All themes</button>
+        <button class="chip" data-theme="mythology" type="button" data-i18n="themeMythology">Mythology</button>
+        <button class="chip" data-theme="folk" type="button" data-i18n="themeFolk">Folk</button>
+        <button class="chip" data-theme="liberation" type="button" data-i18n="themeLiberation">Liberation</button>
+        <button class="chip" data-theme="social" type="button" data-i18n="themeSocial">Social</button>
+      </div>
+      <div class="grid" id="story-grid"></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="epdcTitle">EPDC shows &#8212; Mustafa Monwar&#8217;s stage</h2>
+      <p data-i18n="epdcNote"></p>
+      <ol id="epdc-list"></ol>
+    </div>
+  </section>
+
+  <!-- DIY -->
+  <section id="tab-diy" class="panel">
+    <div class="card">
+      <h2 data-i18n="diyTitle">Make your own puppet</h2>
+      <p data-i18n="diyNote"></p>
+      <p class="muted" data-i18n="safetyNote"></p>
+      <div id="diy-paths"></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="materialsTitle">Materials checklist</h2>
+      <div id="diy-list"></div>
+      <p class="verdict" id="diy-verdict"></p>
+      <button class="btn secondary" id="diy-reset" type="button" data-i18n="reset">Reset</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="tab-quiz" class="panel">
+    <div class="card">
+      <h2 data-i18n="quizTitle">Quiz &#8212; how well do you know putul nach?</h2>
+      <p data-i18n="quizIntro"></p>
+      <p><span data-i18n="quizBest">Best score</span>: <strong id="quiz-best">0 / 10</strong></p>
+      <div id="quiz-box">
+        <button class="btn" id="quiz-start" type="button" data-i18n="quizStart">Start quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MY PUTUL -->
+  <section id="tab-mine" class="panel">
+    <div class="card">
+      <h2 data-i18n="showTitle">Show log</h2>
+      <div class="form-row">
+        <div class="field"><label for="show-date" data-i18n="showDate">Date</label><input type="date" id="show-date"></div>
+        <div class="field"><label for="show-troupe" data-i18n="showTroupe">Troupe</label><select id="show-troupe"></select></div>
+      </div>
+      <div class="field"><label for="show-place" data-i18n="showPlace">Place (e.g. Charukola fair)</label><input type="text" id="show-place" maxlength="80"></div>
+      <button class="btn" id="show-add" type="button" data-i18n="showAdd">Add show</button>
+      <p class="msg" id="show-msg" role="status"></p>
+      <div id="show-list"></div>
+      <p class="muted" id="show-empty" data-i18n="showEmpty">No shows logged yet &#8212; add your first one above.</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="noteTitle">My notes</h2>
+      <div class="field"><label for="note-text" data-i18n="notePh">Write a note about a show, a puppet, an idea&#8230;</label><textarea class="io" id="note-text" maxlength="200" data-i18n-ph="notePh" placeholder="Write a note about a show, a puppet, an idea&#8230;"></textarea></div>
+      <button class="btn" id="note-add" type="button" data-i18n="noteAdd">Add note</button>
+      <p class="msg" id="note-msg" role="status"></p>
+      <div id="note-list"></div>
+      <p class="muted" id="note-empty" data-i18n="noteEmpty">No notes yet &#8212; write your first one above.</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="favTitle">My favourite troupes</h2>
+      <div class="grid" id="fav-grid"></div>
+      <p class="muted" id="fav-empty" data-i18n="favEmpty">No favourites yet &#8212; tap the star on a troupe.</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="dataTitle">My data</h2>
+      <p>
+        <button class="btn secondary" id="my-export" type="button" data-i18n="exportBtn">Export JSON</button>
+        <button class="btn secondary" id="my-import" type="button" data-i18n="importBtn">Import JSON</button>
+        <button class="btn danger" id="my-erase" type="button" data-i18n="eraseBtn">Erase everything</button>
+      </p>
+      <textarea class="io" id="io-box" data-i18n-ph="ioPh" placeholder="Exported JSON appears here. Paste JSON here to import."></textarea>
+      <p class="msg" id="io-msg" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Putul BD &#8212; an offline guide to Bangladesh&#8217;s puppet theatre. Facts verified 11 December 2026 against The Daily Star, Banglapedia, the UNIMA World Encyclopedia of Puppetry Arts, the Financial Express and Sahapedia. DIY steps are the author&#8217;s own instructions. No prices (except the reported per-show fee), opening hours or phone numbers are listed &#8212; they change. Factory run #601.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
