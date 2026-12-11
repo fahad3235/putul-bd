@@ -1,6 +1,6 @@
 # Putul BD - Test Results
 
-Run: factory run #601 (placeholder), 2026-12-11, Asia/Dhaka.
+Run: factory run #603, 2026-12-11, Asia/Dhaka.
 Build: `~/workspace/muse-project-factory/builds/putul-bd/`
 
 ## Unit tests (Node, no dependencies)
