@@ -102,6 +102,6 @@ UNIMA World Encyclopedia of Puppetry Arts; Financial Express; Sahapedia.
 
 ## Status
 
-Factory run **#603** (renumbered from the #601 placeholder at record time - the concurrent 16:00 slot recorded watermelon-bd as #601 and the 14:00 slot recorded nakshi-kantha-bd as #602 while this run was building
+Factory run **#604** (renumbered twice at record time - the concurrent 16:00 slot recorded watermelon-bd as #601 and the 14:00 slot recorded nakshi-kantha-bd as #602 while this run was building, then the 18:00 slot recorded tea-garden-bd as #603 while Pages was being verified
 run claims it first). Built, tested and ready to publish. Public repo +
 GitHub Pages to follow.
